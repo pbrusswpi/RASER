@@ -49,3 +49,23 @@ CREATE TABLE paper (
   rubric_id CHAR(36) NOT NULL,
   FOREIGN KEY (issue_id) REFERENCES issue(id) ON DELETE CASCADE,
   FOREIGN KEY (rubric_id) REFERENCES rubric(id));
+
+CREATE TABLE assignment (
+  id CHAR(36) PRIMARY KEY,
+  paper_id CHAR(36) NOT NULL,
+  email VARCHAR(200) NOT NULL,
+  deadline DATETIME NOT NULL,
+  status ENUM('assigned', 'in_progress', 'completed') NOT NULL DEFAULT 'assigned',
+  token VARCHAR(64) NULL,
+  pin VARCHAR(10) NULL,
+  completed_at DATETIME NULL,
+  FOREIGN KEY (paper_id) REFERENCES paper(id) ON DELETE CASCADE);
+
+CREATE TABLE answer (
+  assignment_id CHAR(36) NOT NULL,
+  question_id CHAR(36) NOT NULL,
+  rating INT NOT NULL,
+  text TEXT NOT NULL,
+  PRIMARY KEY (assignment_id, question_id),
+  FOREIGN KEY (assignment_id) REFERENCES assignment(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES question(id));

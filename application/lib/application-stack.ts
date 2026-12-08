@@ -51,6 +51,7 @@ export class ApplicationStack extends cdk.Stack {
     const publishRubricResource = rubricResource.addResource('publish');
     const duplicateRubricResource = rubricResource.addResource('duplicate');
     const deprecateRubricResource = rubricResource.addResource('deprecate');
+    const adoptRubricResource = rubricResource.addResource('adopt');
 
     const questionResource = api_endpoint.root.addResource('question')
     const addQuestionResource = questionResource.addResource('add');
@@ -69,6 +70,14 @@ export class ApplicationStack extends cdk.Stack {
     const paperResource = api_endpoint.root.addResource('paper');
     const addPaperResource = paperResource.addResource('add');
     const withdrawPaperResource = paperResource.addResource('withdraw');
+    const closePaperResource = paperResource.addResource('close');
+
+    const reviewResource = api_endpoint.root.addResource('review');
+    const assignReviewerResource = reviewResource.addResource('assign');
+    const unassignReviewerResource = reviewResource.addResource('unassign');
+    const generateAccessResource = reviewResource.addResource('generate-access');
+    const updateAnswerResource = reviewResource.addResource('update-answer');
+    const completeReviewResource = reviewResource.addResource('complete');
 
     // https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-apigateway/README.md
     const integration_parameters = {
@@ -209,6 +218,16 @@ export class ApplicationStack extends cdk.Stack {
     })
     deprecateRubricResource.addMethod('POST', new apigw.LambdaIntegration(deprecate_rubric_fn, integration_parameters), response_parameters)
 
+    const adopt_rubric_fn = new lambdaNodejs.NodejsFunction(this, 'AdoptRubricFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'adopt-rubric.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'adopt-rubric')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    adoptRubricResource.addMethod('POST', new apigw.LambdaIntegration(adopt_rubric_fn, integration_parameters), response_parameters)
+
     const add_question_fn = new lambdaNodejs.NodejsFunction(this, 'AddQuestionFunction', {
       runtime: lambda.Runtime.NODEJS_22_X,
       handler: 'add-question.handler',
@@ -308,5 +327,65 @@ export class ApplicationStack extends cdk.Stack {
       timeout: Duration.seconds(3),
     })
     withdrawPaperResource.addMethod('POST', new apigw.LambdaIntegration(withdraw_paper_fn, integration_parameters), response_parameters)
+
+    const close_paper_fn = new lambdaNodejs.NodejsFunction(this, 'ClosePaperFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'close-paper.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'close-paper')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    closePaperResource.addMethod('POST', new apigw.LambdaIntegration(close_paper_fn, integration_parameters), response_parameters)
+
+    const assign_reviewer_fn = new lambdaNodejs.NodejsFunction(this, 'AssignReviewerFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'assign-reviewer.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'assign-reviewer')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    assignReviewerResource.addMethod('POST', new apigw.LambdaIntegration(assign_reviewer_fn, integration_parameters), response_parameters)
+
+    const unassign_reviewer_fn = new lambdaNodejs.NodejsFunction(this, 'UnassignReviewerFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'unassign-reviewer.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'unassign-reviewer')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    unassignReviewerResource.addMethod('POST', new apigw.LambdaIntegration(unassign_reviewer_fn, integration_parameters), response_parameters)
+
+    const generate_access_fn = new lambdaNodejs.NodejsFunction(this, 'GenerateAccessFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'generate-access.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'generate-access')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    generateAccessResource.addMethod('POST', new apigw.LambdaIntegration(generate_access_fn, integration_parameters), response_parameters)
+  
+    const update_answer_fn = new lambdaNodejs.NodejsFunction(this, 'UpdateAnswerFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'update-answer.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'update-answer')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    updateAnswerResource.addMethod('POST', new apigw.LambdaIntegration(update_answer_fn, integration_parameters), response_parameters)
+
+    const complete_review_fn = new lambdaNodejs.NodejsFunction(this, 'CompleteReviewFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'complete-review.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'complete-review')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    completeReviewResource.addMethod('POST', new apigw.LambdaIntegration(complete_review_fn, integration_parameters), response_parameters)
   }
 }

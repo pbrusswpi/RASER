@@ -29,7 +29,7 @@ export const handler = async (event) => {
       [event.questionId, event.rubricId])
     if (result.affectedRows !== 1) throw "Question not found"
     
-    return { statusCode: 200, body: JSON.stringify({ id }) }
+    return { statusCode: 200, body: JSON.stringify({ id: event.questionId }) }
   } catch (error) {
     return { statusCode: 400, body: JSON.stringify({ error: String(error) }) }
   }

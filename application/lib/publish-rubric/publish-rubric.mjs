@@ -18,7 +18,7 @@ const query = (sql, params) => new Promise((resolve, reject) => {
 export const handler = async (event) => {
   try {
     if (!event.id) throw new Error("Rubric ID is required") 
-    const rubrics = await query("SELECT status FROM rubric WHERE id = ?", [event.id])
+    const rubrics = await query("SELECT status, high_threshold FROM rubric WHERE id = ?", [event.id])
     if (rubrics.length !== 1) throw new Error("Rubric not found")
     if (rubrics[0].status !== "draft") throw "Published rubrics can no longer be edited"
 
@@ -28,8 +28,8 @@ export const handler = async (event) => {
     const maxScore = 5 * questions.length
     if (rubrics[0].high_threshold > maxScore) throw new Error(`High threshold cannot exceed maximum score of ${maxScore}`)
     
-    if (rubrics[0].questions.some(q => Object.values(q).some(
-     (e) => !e.trim() ))) throw new Error("Every question needs an explanation for each rating from 5 to 1");    
+    if (questions.some(q => Object.values(q).some(
+     (e) => !e || !e.trim() ))) throw new Error("Every question needs an explanation for each rating from 5 to 1");    
     await query("UPDATE rubric SET status = 'published', published_at = NOW() WHERE id = ?", [event.id])
     return { statusCode: 200, body: JSON.stringify({ id: event.id }) }
   } catch (error) {
