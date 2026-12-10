@@ -1,6 +1,0 @@
-{
-  "extends": "../tsconfig.json",
-  "compilerOptions": { "noEmit": true, "incremental": false },
-  "include": ["./**/*.ts", "./**/*.tsx", "../src/**/*.ts", "../src/**/*.tsx", "../globals.d.ts", "../next-env.d.ts", "../vitest.config.mts"],
-  "exclude": ["../node_modules"]
-}
