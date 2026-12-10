@@ -3,6 +3,7 @@
 // Edit Rubric
 // Publish Rubric
 // Delete Rubric
+// Duplicate Rubric
 // Add Question
 // Edit Question
 // Delete Question
