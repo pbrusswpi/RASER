@@ -33,11 +33,10 @@ export default function DesignerHome() {
         onSubmit={
           (e) => { 
             e.preventDefault(); 
-            run(
-              () => { 
-                router.push(`/designer/${designer.create(name)}`); 
-              }
-            ); 
+            run( async () => {
+              const newId = await designer.create(name); 
+              router.push(`/designer/${newId}`); 
+            }); 
           }
         }
       >
@@ -76,12 +75,14 @@ export default function DesignerHome() {
               <td className="row">
                 <button 
                   onClick={
-                    () => run(
-                      () => router.push(`/designer/${designer.duplicate(r.id)}`))}
+                    () => run( async () => { 
+                      const copyId =  await designer.duplicate(r.id); 
+                      router.push(`/designer/${copyId}`); 
+                    })}
                 >
                   Duplicate
                 </button>
-                {r.status === "draft" && <button onClick={() => run(() => { if (window.confirm(`Delete "${r.name}"?`)) designer.remove(r.id); })}>Delete</button>}
+                {r.status === "draft" && <button onClick={() => run( async() => { if (window.confirm(`Delete "${r.name}"?`)) await designer.remove(r.id); })}>Delete</button>}
               </td>
             </tr>
           ))}</tbody>

@@ -56,8 +56,8 @@ function IssueCard({ journal, issue }: { journal: Journal; issue: Issue }) {
         className="panel row" 
         onSubmit={(e) => { 
           e.preventDefault(); 
-          run(() => { 
-            editor.addPaper(issue.id, title, authors, rubricId); 
+          run( async () => { 
+            await editor.addPaper(issue.id, title, authors, rubricId); 
             setTitle(""); 
             setAuthors(""); 
           }); 
@@ -152,8 +152,8 @@ export default function Dashboard() {
 
           <button 
             onClick={
-              () => run(() => { 
-                editor.adoptRubric(journal.id, adopt); 
+              () => run( async () => { 
+                await editor.adoptRubric(journal.id, adopt); 
                 setAdopt(""); 
               })}
           >
@@ -170,8 +170,9 @@ export default function Dashboard() {
           onSubmit={
             (e) => { 
               e.preventDefault(); 
-              run(
-                () => editor.createIssue(journal.id, volume, number)); 
+              run( async () => { 
+                await editor.createIssue(journal.id, volume, number); 
+              }); 
             }
           }
         >

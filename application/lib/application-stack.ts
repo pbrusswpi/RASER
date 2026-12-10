@@ -79,6 +79,9 @@ export class ApplicationStack extends cdk.Stack {
     const updateAnswerResource = reviewResource.addResource('update-answer');
     const completeReviewResource = reviewResource.addResource('complete');
 
+    const dbResource = api_endpoint.root.addResource('db');
+    const loadDbResource = dbResource.addResource('load');
+
     // https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-apigateway/README.md
     const integration_parameters = {
       proxy: false,
@@ -387,5 +390,15 @@ export class ApplicationStack extends cdk.Stack {
       timeout: Duration.seconds(3),
     })
     completeReviewResource.addMethod('POST', new apigw.LambdaIntegration(complete_review_fn, integration_parameters), response_parameters)
+  
+    const load_db_fn = new lambdaNodejs.NodejsFunction(this, 'LoadDbFunction', {
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: 'load-db.handler',
+      code: lambda.Code.fromAsset(path.join(__dirname, 'load-db')),
+      vpc: vpc,
+      securityGroups: [securityGroup],
+      timeout: Duration.seconds(3),
+    })
+    loadDbResource.addMethod('GET', new apigw.LambdaIntegration(load_db_fn, integration_parameters), response_parameters)
   }
 }

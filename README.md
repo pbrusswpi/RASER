@@ -1,3 +1,48 @@
+# Iteration 3
+
+**Access URL:** 
+https://iteration3.d3tzecasy7v8hz.amplifyapp.com/ 
+
+The preprocessing steps included creating a journal, adopting a published rubric, creating a journal issue, and adding a paper, as covered in the previous iterations. 
+
+1. **Assign Reviewer**
+The first use case we are covering is Assign Reviewer. 
+Upon adding a paper, the Journal editor inputs a Reviewer's email into the text box, as well as a deadline date before selecting the assign reviewer button to the right. Note that it is important to input a real email address otherwise when sent the reviewer will not receive the link and pin for Rubric Access. Also note the gray "assigned" label next to the newly assigned reviewer.   
+
+2. **Unassign Reviewer** 
+To unassign a reviewer, simply click the Unassign button to the far right of the row associated with the reviewer to be unassigned and then the reviewer will be removed from the paper. 
+
+3. **Generate RubricURL** 
+The next use case, Generate RubricURL, is found simply by clicking the "Generate link and PIN" button for the intended reviewer. A text window will then appear with this reviewer's curated link and PIN number to send to the reviewer's valid email address.  
+
+4. **Access Rubric** 
+To allow the reviewer access to the Rubric, our next use case, the journal editor selects the "Email link" and "Email PIN" buttons which each compile an email to send the reviewer. The editor sends the reviewer the access link and PIN in two separate emails. 
+When opening the generated RubricURL, an "Enter your PIN" box appears on the screen; the reviewer may type or paste the generated PIN to access the rubric. Notice the title of the Journal's adopted rubric in bold font at the top of the page. The questions displayed on the screen are pulled from the accessed rubric that was assigned to the paper as part of the review.  
+
+5. **Update Answer** 
+The reviewer continues with their review, selecting the answer button to submit a Rating score and explanation for each answer submitted. When inputting a score from the bubble list and explanation inputted in the text field, the rest of the questions are grayed out and inaccessible until the answer is saved. Ratings and explanations are required before saving an answer.  
+Only when the answer is saved, the next use case, the "Update answer" button, appears, and for the reviewer to revise the answer they recently saved they simply select this button below their response, change their response, and save once more.  
+
+6. **Complete Review** 
+Only when all applicable answers have a rating and an explanation can the review be completed. The sixth use case "Complete Review" button is clicked to complete the current review; the RASER application will prompt the reviewer to confirm the selection. Upon confirmation, the Reviewer is shown the next use-case. 
+
+7. **Read Review** 
+In a notepad below, the Reviewer will see a read-only completed review with an accompanying "Copy to clipboard button" where the reviewer has the option to copy and paste the review in a separate text editor at their discretion to save privately.   
+In the Journal Editor view, when a review is completed, in the associated issue, in the associated paper, within the associated reviewer row, there is a new "Read review" button to the right. Selecting this button displays the reviewer's score and the same notebook pane from the Reviewer view. The Editor can select the "Hide review" button to collapse the notepad pane. Note the green "completed" label next to the assigned reviewer's email address.  
+
+8. **Close Paper** 
+Only when all reviews have been completed will the blue "Close paper" button appear in the Paper heading, select the button to close the paper and remove it from the journal volume to complete the final use case. 
+
+**AI Use Acknowledgement**: 
+Claude Code was integrated in the editing and reviewing stages of iteration 3 to ensure code correctness and overall application functionality in areas such as frontend styling as well as the backend setup in communication with the front end.
+
+**Back end**: Same as Iteration 1 and 2 below, 9 new AWS Lambda functions (Node.js 22) added behind API Gateway, connected to an RDS MySQL database. Deployed with AWS CDK application and functional with cloud storage through RDS and DBeaver. 
+API base URL: https://q9iq2yw6ji.execute-api.us-east-1.amazonaws.com/prod/
+Try it: https://q9iq2yw6ji.execute-api.us-east-1.amazonaws.com/prod/rubric/list
+
+Every route returns 200 on success and 400 with an error message, for example when deleting a published rubric.
+config.mjs (database credentials) is not in the repo, for security.
+
 # Iteration 2
 
 **Access Url**: 

@@ -28,8 +28,8 @@ export default function EditorHome() {
         className="row"
         onSubmit={(e) => {
           e.preventDefault();
-          run(() => {
-            editor.registerJournal(name);
+          run(async() => {
+            await editor.registerJournal(name);
             setName("");
           });
         }}
@@ -68,13 +68,13 @@ export default function EditorHome() {
           {j.status === "active" && (
             <button
               onClick={() =>
-                run(() => {
+                run( async () => {
                   if (
                     window.confirm(
                       `Withdraw "${j.name}" from RASER?`
                     )
                   ) {
-                    editor.withdrawJournal(j.id);
+                    await editor.withdrawJournal(j.id);
                   }
                 })
               }

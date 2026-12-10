@@ -3,9 +3,9 @@ import { useState } from "react";
 
 export function useRun() {
   const [error, setError] = useState<string | null>(null);
-  const run = (fn: () => void) => {
+  const run = async (fn: () => void | Promise<unknown>) => {
     try { 
-        fn(); 
+        await fn(); 
         setError(null); 
     } 
     catch (e) { 

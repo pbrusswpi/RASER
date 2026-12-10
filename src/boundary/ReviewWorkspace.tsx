@@ -85,7 +85,7 @@ export function ReviewWorkspace(p: Props) {
             </h3>
             {isEditing ? (
               <AnswerForm q={q} initial={a} onCancel={() => setEditing(null)}
-                onSave={(r, t) => { reviewer.updateAnswer(assignment.id, q.id, r, t); setEditing(null); }} />
+                onSave={(r, t) => run(async () => { await reviewer.updateAnswer(assignment.id, q.id, r, t); setEditing(null); })} />
             ) : (
               <>
                 {a ? <p><strong>{a.rating} – {RATING_LABELS[a.rating]}.</strong> {a.text}</p> : <p className="muted">Not answered yet.</p>}
@@ -100,7 +100,7 @@ export function ReviewWorkspace(p: Props) {
       {!done && (
         <div className="row">
           <button className="primary" disabled={editing !== null || answered < qs.length}
-            onClick={() => run(() => { if (window.confirm("Complete this review? You will not be able to change it afterwards.")) reviewer.complete(assignment.id); })}>
+              onClick={() => run(async () => { if (window.confirm("Complete this review? You will not be able to change it afterwards.")) await reviewer.complete(assignment.id); })}>
             Complete review
           </button>
           {answered < qs.length && <span className="muted">Answer every question to complete.</span>}

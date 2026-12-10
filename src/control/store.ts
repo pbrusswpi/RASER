@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import type { Assignment, Issue, Journal, Paper, Rubric } from "@/entities/types";
 import { seedRubric } from "@/entities/seed";
+import { api } from "./api";
 
 export interface DB { 
   rubrics: Rubric[]; 
@@ -27,18 +28,29 @@ let loaded = false;
 
 const listeners = new Set<() => void>();
 
-function load() {
-  if (loaded || typeof window === "undefined") {
-    return;
-  }
+// function load() {
+//   if (loaded || typeof window === "undefined") {
+//     return;
+//   }
     
+//   loaded = true;
+//   try {
+//     const raw = window.localStorage.getItem(KEY);
+//     state = raw ? (JSON.parse(raw) as DB) : { ...EMPTY, rubrics: [seedRubric()] };
+//   } catch {
+//     state = { ...EMPTY, rubrics: [seedRubric()] };
+//   }
+// }
+
+function load() {
+  if (loaded || typeof window === "undefined") return; 
   loaded = true;
-  try {
-    const raw = window.localStorage.getItem(KEY);
-    state = raw ? (JSON.parse(raw) as DB) : { ...EMPTY, rubrics: [seedRubric()] };
-  } catch {
-    state = { ...EMPTY, rubrics: [seedRubric()] };
-  }
+  refresh();
+}
+
+export async function refresh() {
+  state = await api<DB>("db/load");
+  listeners.forEach((l) => l());
 }
 
 export function getDB(): DB { 
@@ -46,15 +58,20 @@ export function getDB(): DB {
   return state; 
 }
 
+// export function update(fn: (db: DB) => DB) {
+//   const next = fn(getDB());
+//   state = next;
+//   try { 
+//     window.localStorage.setItem(KEY, JSON.stringify(next)); 
+//   } 
+//   catch { 
+//     /* storage full or blocked */ 
+//   }
+//   listeners.forEach((l) => l());
+// }
+
 export function update(fn: (db: DB) => DB) {
-  const next = fn(getDB());
-  state = next;
-  try { 
-    window.localStorage.setItem(KEY, JSON.stringify(next)); 
-  } 
-  catch { 
-    /* storage full or blocked */ 
-  }
+  state = fn(getDB());
   listeners.forEach((l) => l());
 }
 

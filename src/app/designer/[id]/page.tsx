@@ -117,9 +117,10 @@ export default function DesignRubric() {
         <div className="row">
           <button
             onClick={() =>
-              run(() =>
-                router.push(`/designer/${designer.duplicate(rubric.id)}`)
-              )
+              run( async () => {
+                const copyId = await designer.duplicate(rubric.id);
+                router.push(`/designer/${copyId}`);
+              })
             }
           >
             Duplicate as new draft
@@ -203,10 +204,10 @@ export default function DesignRubric() {
                   key={q.id}
                   initial={q}
                   onCancel={() => setEditing(null)}
-                  onSave={(v) => {
-                    designer.editQuestion(rubric.id, q.id, v);
-                    setEditing(null);
-                  }}
+                  onSave={(v) => run(async () => {
+                  await designer.editQuestion(rubric.id, q.id, v);
+                  setEditing(null);
+                  })}
                 />
               ) : (
                 <div className="panel row between" key={q.id}>
@@ -239,10 +240,10 @@ export default function DesignRubric() {
             {adding === s ? (
               <QuestionForm
                 onCancel={() => setAdding(null)}
-                onSave={(v) => {
-                  designer.addQuestion(rubric.id, s, v);
-                  setAdding(null);
-                }}
+                onSave={(v) => run(async () => {
+                await designer.addQuestion(rubric.id, s, v);
+                setAdding(null);
+                })}
               />
             ) : (
               <div>

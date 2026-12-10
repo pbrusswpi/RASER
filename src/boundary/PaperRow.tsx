@@ -28,8 +28,8 @@ export function PaperRow({ paper, rubric, assignments, journalName, volume, numb
           </p>
         </div>
         <div className="row">
-          {assignments.length === 0 && <button onClick={() => run(() => editor.withdrawPaper(paper.id))}>Withdraw paper</button>}
-          {allDone && <button className="primary" onClick={() => run(() => editor.closePaper(paper.id))}>Close paper</button>}
+          {assignments.length === 0 && <button onClick={() => run( async () => { await editor.withdrawPaper(paper.id); })}>Withdraw paper</button>}
+          {allDone && <button className="primary" onClick={() => run( async () => { await editor.closePaper(paper.id); })}>Close paper</button>}
         </div>
       </div>
 
@@ -83,8 +83,8 @@ export function PaperRow({ paper, rubric, assignments, journalName, volume, numb
         className="row" 
         onSubmit={(e) => { 
           e.preventDefault(); 
-          run(() => { 
-            editor.assignReviewer(paper.id, email, deadline); 
+          run( async () => { 
+            await editor.assignReviewer(paper.id, email, deadline); 
             setEmail(""); 
           }); 
         }}
